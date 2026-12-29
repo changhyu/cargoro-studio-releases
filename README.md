@@ -10,7 +10,7 @@ Download [Cargoro Studio for macOS](https://github.com/changhyu/cargoro-studio-r
 
 On Windows and Linux, install the CLI package from the [release page](https://github.com/changhyu/cargoro-studio-releases/releases/tag/v0.4.0). It needs Git and uv.
 
-Want Pro? [Request a trial](https://github.com/changhyu/cargoro-studio-releases/issues/new?template=pro-trial-en.yml&utm_source=github).
+Want Pro or Team? [Get a free notification when they open](https://github.com/changhyu/cargoro-studio-releases/issues/new?template=pro-trial-en.yml&utm_source=github).
 
 For the demo commands on macOS, run `export PATH="/Applications/Cargoro Studio.app/Contents/Resources/runtime/bin:$PATH"` in your terminal first.
 

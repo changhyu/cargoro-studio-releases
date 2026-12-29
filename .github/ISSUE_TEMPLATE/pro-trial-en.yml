@@ -1,13 +1,13 @@
-name: Request a Pro trial
-description: Get a GitHub comment when the trial opens.
-title: "[Pro] Trial request"
+name: Get notified about Pro and Team
+description: Get a GitHub comment when they open.
+title: "[Notify] Pro and Team"
 labels: ["pro-trial"]
 body:
   - type: textarea
     id: task
     attributes:
       label: What would you like your agent to do?
-      description: Requests are public. Please leave out contact details and company code.
+      description: Requests are public. Please leave out email addresses, phone numbers and company code.
     validations:
       required: true
   - type: dropdown
