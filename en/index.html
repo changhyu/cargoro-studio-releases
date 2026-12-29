@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The page says 0 refunds. The API says 404.</title>
+<meta name="description" content="Local tools that let your coding agent search code, read a web page and see failed requests. It loads tool descriptions only when it needs them.">
+<link rel="canonical" href="https://changhyu.github.io/cargoro-studio-releases/en/">
+<link rel="alternate" hreflang="ko" href="https://changhyu.github.io/cargoro-studio-releases/">
+<link rel="alternate" hreflang="en" href="https://changhyu.github.io/cargoro-studio-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://changhyu.github.io/cargoro-studio-releases/en/">
+<link rel="stylesheet" href="../landing.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The page says 0 refunds. The API says 404.">
+<meta property="og:description" content="Local tools that let your coding agent search code, read a web page and see failed requests. It loads tool descriptions only when it needs them.">
+<meta property="og:url" content="https://changhyu.github.io/cargoro-studio-releases/en/">
+<meta property="og:image" content="https://changhyu.github.io/cargoro-studio-releases/studio-banner-hn-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The page says 0 refunds. The API says 404.">
+<meta name="twitter:description" content="Local tools that let your coding agent search code, read a web page and see failed requests. It loads tool descriptions only when it needs them.">
+<meta name="twitter:image" content="https://changhyu.github.io/cargoro-studio-releases/studio-banner-hn-1200x630.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cargoro Studio", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://changhyu.github.io/cargoro-studio-releases/en/", "inLanguage": "en", "description": "Local tools that let your coding agent search code, read a web page and see failed requests. It loads tool descriptions only when it needs them."}</script>
+</head>
+<body>
+<header><b><span aria-hidden="true">&gt;_</span> Cargoro Studio</b><a href="../" lang="ko">한국어</a></header>
+<main>
+<section class="intro">
+<div>
+<h1>The page says 0 refunds. The API says 404.</h1>
+<p>Local tools that let your coding agent search code, read a web page and see failed requests. It loads tool descriptions only when it needs them.</p>
+<a class="action" href="https://github.com/changhyu/cargoro-studio-releases">Get release updates on GitHub</a>
+
+</div>
+<div>
+<video muted playsinline controls preload="none" poster="../studio-banner-hn-1200x630.png" aria-label="Finding the refunds API error">
+<source src="../studio-demo-30s-en.mp4" type="video/mp4">
+<img src="../studio-demo-30s-en.gif" alt="Finding the refunds API error">
+</video>
+<details>
+<summary>30-second demo · View commands</summary>
+<p>The orders page shows "Open refunds: 0". The refunds API actually returned 404, and the code turned that error into a 0. Every command in the video is in the Free plan.</p>
+<pre><code>cstudio tool list --q webview | cut -c1-74
+
+cstudio tool call studio_rag_search --args '{"query":"open refunds","top_k":1}' \
+  | jq -r '.hits[] | "\(.rel_path):\(.start_line)-\(.end_line)"'
+
+cstudio tool call studio_webview_goto \
+  --args '{"url":"http://localhost:18972/orders.html"}' | jq -r .url
+
+cstudio tool call studio_webview_snapshot --args '{}' \
+  | jq -r '.refs[] | "[\(.ref)] \(.role) \(.name)"'
+
+cstudio tool call studio_webview_events --args '{}' | jq -r '.net_failures[0]'</code></pre>
+</details>
+</div>
+</section>
+<p>Closed source, macOS (Apple Silicon). Indexing and search run on your machine. Your agent may send what it reads to the AI model you connected.</p>
+<p class="measure">Sending all 84 tool descriptions over MCP takes 61,238 bytes (compact UTF-8 JSON of the tool objects from <code>cstudio tool describe</code>).</p>
+<section class="pricing">
+<h2>Pricing</h2>
+<div class="plans"><article><h3>Free</h3><strong>$0/month</strong><p>Per workspace · 55 tools</p></article><article><h3>Pro</h3><p>Per user · 77 tools</p></article><article><h3>Team</h3><p>Per seat · 84 tools</p></article></div>
+<p>Paid plans are not open for purchase yet.</p>
+</section>
+</main>
+<footer>Cargoro Studio </footer>
+</body>
+</html>

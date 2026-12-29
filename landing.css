@@ -1,12 +1,14 @@
 * { box-sizing: border-box }
 body { margin: auto; width: min(1180px, 89%); font: 1rem/1.6 system-ui, sans-serif; color: #141c30; word-break: keep-all; overflow-wrap: anywhere }
 header, footer, .plans { display: flex; align-items: center; gap: 1rem }
+.plans { align-items: stretch }
 header { justify-content: space-between; padding: 1.4rem 0; font-size: 1.2rem; border-bottom: 1px solid #dfe4ed }
 header span { padding: .3rem .45rem; background: #172340; color: white; font: bold 1rem monospace; border-radius: .4rem; margin-right: .25rem }
 small, p, footer { color: #4a576f }
 small, footer, .measure { font-size: .9rem }
 .intro { display: grid; grid-template-columns: 45% 50%; justify-content: space-between; padding: 5rem 0 3rem }
 h1 { font-size: clamp(2rem, 3.45vw, 3.1rem); letter-spacing: -.05em; line-height: 1.25; margin: 0; text-wrap: balance }
+html[lang="en"] h1 { letter-spacing: -.03em }
 .intro p { font-size: 1.12rem; max-width: 26rem }
 a, summary, h3 { color: #164acb }
 .action { display: inline-block; margin-top: .8rem; background: #164acb; color: white; text-decoration: none; font-weight: bold; border-radius: .6rem; padding: .9rem 1.4rem }
