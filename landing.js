@@ -1,4 +1,9 @@
 (() => {
+  // A direct request exposes IP, User-Agent and Origin even with no referrer
+  // or cookies. Require privacy review and verified ingestion before shipping
+  // a source change. No runtime, URL or storage override.
+  const deliveryEnabled = false;
+  if (!deliveryEnabled) return;
   const root = "/cargoro-studio-releases/";
   if (location.origin !== "https://changhyu.github.io" ||
       ![root, root+"en/", root+"index.html", root+"en/index.html"].includes(location.pathname) ||
@@ -29,10 +34,10 @@
         headers:{"Content-Type":"text/plain;charset=UTF-8"},
         body:JSON.stringify({event,utm_source})
       });
-      return response.ok;
+      if (!response.ok) console.warn("Landing delivery failed: HTTP");
     } catch {
       // Never retry an ambiguous delivery or log the request.
-      return false;
+      console.warn("Landing delivery failed: network");
     }
   }
   document.addEventListener("visibilitychange", () => void signal("page_view"));
