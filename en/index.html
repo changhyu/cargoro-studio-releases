@@ -26,22 +26,20 @@
 <main>
 <section class="intro">
 <div>
-<h1>The page says 0 refunds.<br> The API says 404.</h1>
+<h1>The page says 0 refunds. The API says 404.</h1>
 <p>Local tools that let your coding agent search code, read a web page and see failed requests. It loads tool descriptions only when it needs them.</p>
-<a class="action" href="https://github.com/changhyu/cargoro-studio-releases/releases/download/v0.4.0/Cargoro-Studio-0.4.0-arm64.dmg">Download for macOS (free)</a>
-<p>Open the DMG and drag Cargoro Studio to Applications.</p>
+<a class="action" href="https://github.com/changhyu/cargoro-studio-releases">Get release updates on GitHub</a>
+
 </div>
 <div>
-<video id="demo" muted playsinline controls preload="none" poster="../studio-banner-hn-1200x630.png" aria-label="Finding the refunds API error">
+<video muted playsinline controls preload="none" poster="../studio-banner-hn-1200x630.png" aria-label="Finding the refunds API error">
 <source src="../studio-demo-30s-en.mp4" type="video/mp4">
 <img src="../studio-demo-30s-en.gif" alt="Finding the refunds API error">
 </video>
-<button type="button" id="play" aria-controls="demo" hidden>Play 30-second demo</button>
 <details>
-<summary>View the commands</summary>
+<summary>30-second demo · View commands</summary>
 <p>The orders page shows "Open refunds: 0". The refunds API actually returned 404, and the code turned that error into a 0. Every command in the video is in the Free plan.</p>
-<button type="button" id="copy" data-copied="Copied" data-selected="Commands selected. Copy with your keyboard." aria-live="polite" hidden>Copy commands</button>
-<pre><code id="commands">cstudio tool list --q webview | cut -c1-74
+<pre><code>cstudio tool list --q webview | cut -c1-74
 
 cstudio tool call studio_rag_search --args '{"query":"open refunds","top_k":1}' \
   | jq -r '.hits[] | "\(.rel_path):\(.start_line)-\(.end_line)"'
@@ -60,17 +58,10 @@ cstudio tool call studio_webview_events --args '{}' | jq -r '.net_failures[0]'</
 <p class="measure">Sending all 84 tool descriptions over MCP takes 61,238 bytes (compact UTF-8 JSON of the tool objects from <code>cstudio tool describe</code>).</p>
 <section class="pricing">
 <h2>Pricing</h2>
-<div class="plans"><article><h3>Free</h3><strong>$0/month</strong><p>Per workspace · 55 tools</p></article><article><h3>Pro</h3><span class="pending">Announced when checkout opens</span><p>Per user · 77 tools</p></article><article><h3>Team</h3><span class="pending">Announced when checkout opens</span><p>Per seat · 84 tools</p></article></div>
-</section>
-<section class="trial">
-<h2>Try Pro first</h2>
-<p>With Pro, your agent can click through your app to check it. Checkout isn't open yet. Leave a request and we'll comment on GitHub when the trial opens.</p>
-<a class="action" id="trial-link" href="https://github.com/changhyu/cargoro-studio-releases/issues/new?template=pro-trial-en.yml" referrerpolicy="no-referrer">Request a trial on GitHub</a>
-<p><small>Requests are public. Please leave out contact details and company code.</small></p>
+<div class="plans"><article><h3>Free</h3><strong>$0/month</strong><p>Per workspace · 55 tools</p></article><article><h3>Pro</h3><p>Per user · 77 tools</p></article><article><h3>Team</h3><p>Per seat · 84 tools</p></article></div>
+<p>Paid plans are not open for purchase yet.</p>
 </section>
 </main>
 <footer>Cargoro Studio </footer>
-<script src="../trial.js"></script>
-<script src="../demo.js"></script>
 </body>
 </html>
