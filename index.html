@@ -30,7 +30,7 @@
 <div>
 <h1>화면에는 환불이 0건.<br> API 응답은 404.</h1>
 <p>코딩 에이전트가 코드를 찾고, 웹 화면을 읽고, 실패한 요청까지 확인하게 하는 로컬 도구입니다. 도구 설명은 필요할 때만 불러옵니다.</p>
-<a class="action" href="https://github.com/changhyu/cargoro-studio-releases/releases/download/v0.4.0/Cargoro-Studio-0.4.0-arm64.dmg">macOS용 무료로 받기</a>
+<a class="action" href="https://github.com/changhyu/cargoro-studio-releases/releases/download/v0.4.0/Cargoro-Studio-0.4.0-arm64.dmg?download=1">macOS용 무료로 받기</a>
 <p>DMG를 열고 Cargoro Studio를 응용 프로그램 폴더로 옮기세요.</p>
 </div>
 <div>
@@ -42,8 +42,10 @@
 <details>
 <summary>영상 속 명령어 보기</summary>
 <p>예제 쇼핑몰 화면에는 처리할 환불이 0건으로 나옵니다. 실제로는 환불 API가 404를 돌려줬고, 코드가 그 오류를 0으로 바꿔 보여 준 것입니다. 영상 속 명령은 모두 무료 요금제에 있습니다.</p>
+<p>앱을 응용 프로그램 폴더로 옮긴 뒤 실행하세요. 주소는 내 프로젝트가 실행 중인 주소로 바꾸세요. macOS 13·14에서는 jq를 따로 설치하세요.</p>
 <button type="button" id="copy" data-copied="복사했습니다" data-selected="명령어를 선택했습니다. 키보드로 복사하세요." aria-live="polite" hidden>명령어 복사</button>
-<pre><code id="commands">cstudio tool list --q webview | cut -c1-74
+<pre><code id="commands">export PATH="/Applications/Cargoro Studio.app/Contents/Resources/runtime/bin:$PATH"
+cstudio tool list --q webview | cut -c1-74
 
 cstudio tool call studio_rag_search --args '{"query":"처리할 환불","top_k":1}' \
   | jq -r '.hits[] | "\(.rel_path):\(.start_line)-\(.end_line)"'
@@ -59,19 +61,20 @@ cstudio tool call studio_webview_events --args '{}' | jq -r '.net_failures[0]'</
 </div>
 </section>
 <p>비공개 소스, macOS(Apple Silicon)용입니다. 색인과 검색은 내 컴퓨터에서 실행됩니다. 에이전트가 읽은 내용은 연결한 AI 모델로 전송될 수 있습니다.</p>
-<p class="measure">MCP 도구 84개를 매 턴 모두 보낼 때 기준입니다. <code>cstudio tool describe</code>의 tool 객체를 공백 없는 UTF-8 JSON 배열로 합치면 61,238바이트입니다.</p>
+<p class="measure">MCP로 도구 84개의 설명을 매 턴 모두 보내면 61,238바이트입니다. <code>cstudio tool describe</code>의 tool 객체를 공백 없는 UTF-8 JSON 배열로 합친 크기입니다.</p>
 <section class="pricing">
 <h2>요금제</h2>
 <div class="plans"><article><h3>Free</h3><strong>월 0원</strong><p>워크스페이스당 · 도구 55개</p></article><article><h3>Pro</h3><span class="pending">결제를 열 때 공개합니다</span><p>사용자당 · 도구 77개</p></article><article><h3>Team</h3><span class="pending">결제를 열 때 공개합니다</span><p>좌석당 · 도구 84개</p></article></div>
+
 </section>
 <section class="trial">
-<h2>Pro가 열리면 먼저 써 보세요</h2>
-<p>Pro에서는 에이전트가 화면을 직접 누르며 확인합니다. 결제는 아직 열지 않았습니다. 신청을 남기시면 평가판을 열 때 GitHub 댓글로 알려 드립니다.</p>
-<a class="action" id="trial-link" href="https://github.com/changhyu/cargoro-studio-releases/issues/new?template=pro-trial-ko.yml" referrerpolicy="no-referrer">GitHub에서 평가판 신청</a>
-<p><small>신청 글은 공개됩니다. 연락처와 회사 코드는 적지 마세요.</small></p>
+<h2>Pro와 Team이 열리면 알려 드릴게요</h2>
+<p>Pro에서는 에이전트가 화면을 직접 누르며 확인합니다. Pro와 Team은 아직 열지 않았습니다. 신청을 남기시면 열릴 때 GitHub 댓글로 알려 드립니다. 알림은 무료입니다.</p>
+<a class="action" id="trial-link" href="https://github.com/changhyu/cargoro-studio-releases/issues/new?template=pro-trial-ko.yml" referrerpolicy="no-referrer">GitHub에서 알림 신청</a>
+<p><small>GitHub 로그인이 필요하고 신청 글은 공개됩니다. 이메일, 전화번호, 회사 코드는 적지 마세요.</small></p>
 </section>
 </main>
-<footer>Cargoro Studio <a href="help/">도움말</a></footer>
+<footer>Cargoro Studio  <a href="help/">도움말</a></footer>
 <script src="trial.js"></script>
 <script src="demo.js"></script>
 </body>
