@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://changhyu.github.io/cargoro-studio-releases/sitemap.xml
