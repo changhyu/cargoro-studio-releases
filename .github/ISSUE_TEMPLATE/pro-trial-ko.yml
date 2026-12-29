@@ -1,0 +1,26 @@
+name: Pro 평가판 신청
+description: 평가판이 열리면 GitHub 댓글로 알려 드립니다.
+title: "[Pro] 평가판 신청"
+labels: ["pro-trial"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: 에이전트에게 어떤 일을 맡기고 싶으세요?
+      description: 신청 글은 공개됩니다. 연락처와 회사 코드는 적지 마세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: 쓰는 에이전트
+      options: [Claude Code, Codex, Cursor, 기타]
+  - type: dropdown
+    id: os
+    attributes:
+      label: 운영체제
+      options: [macOS, Windows, Linux, 기타]
+  - type: input
+    id: utm_source
+    attributes:
+      label: 유입 경로 (선택)
